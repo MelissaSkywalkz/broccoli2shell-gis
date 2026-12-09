@@ -79,3 +79,7 @@ En del program levererar egen Brotli-källkod inuti ett annat bibliotek, till ex
 ## Praktisk slutsats
 
 Skriv aldrig en åtgärd som enbart säger “uppdatera Brotli” utan att identifiera **vilken kopia och vilket paket som innehåller den**. Avkodningens dataflöde avgör angreppsvägen; distributionskedjan avgör om patchen faktiskt träffar rätt kod.
+
+## Säkerhetsbesked från Qt, 3 december 2026
+
+Qt bekräftade 3 december 2026 att Qt Network från Qt 6.0 påverkas när det använder ett sårbart Brotli-bibliotek. Uppdatera biblioteket i distributionsmiljön till en rättad version (Qt rekommenderar 1.2.1 eller senare). Status före Qt 6.0 är okänd. Detta bekräftar inte att en viss QGIS-distribution använder den berörda nätverksvägen eller att WMS/WFS kan utlösa CVE:n. [Qt:s säkerhetsbesked](https://www.qt.io/blog/security-advisory-cve-2026-111497-qt).

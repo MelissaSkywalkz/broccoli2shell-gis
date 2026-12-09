@@ -83,3 +83,7 @@ I GIS kan ett WMS-, WFS- eller API-svar passera en CDN eller omvänd proxy innan
 En intern FME Flow, GIS Server eller ETL-tjänst kan vara exponerad **indirekt**: en schemalagd hämtning eller filimport behandlar data från internet, en integrerad leverantör eller en annan intern tjänst. Direkt internetåtkomst till serverns inkommande port krävs inte för att en *klientbaserad* avkodningsväg ska vara relevant. Även funktioner som hämtar användarangivna URL:er kan förstärka påverkan, men SSRF/URL-auktorisering är **en separat kontrollfråga**, inte samma CVE. [OWASP SSRF](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).
 
 **Kontrollera i den egna miljön:** vilka källor begärs, vem får ändra dem, vem kontrollerar svarens data, utför klienten automatisk `br`-avkodning, vilken bibliotekskopia laddas och vilken patch är installerad? Se [andra program](ny-programvara.md) och [produktkopplingarna](produktoversikt.md).
+
+## Säkerhetsbesked från Qt, 3 december 2026
+
+Qt bekräftade 3 december 2026 att Qt Network från Qt 6.0 påverkas när det använder ett sårbart Brotli-bibliotek. Uppdatera biblioteket i distributionsmiljön till en rättad version (Qt rekommenderar 1.2.1 eller senare). Status före Qt 6.0 är okänd. Detta bekräftar inte att en viss QGIS-distribution använder den berörda nätverksvägen eller att WMS/WFS kan utlösa CVE:n. [Qt:s säkerhetsbesked](https://www.qt.io/blog/security-advisory-cve-2026-111497-qt).

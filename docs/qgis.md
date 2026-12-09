@@ -121,3 +121,7 @@ Källor: [OSGeo4W](https://download.osgeo.org/osgeo4w/) · [Sokigos distribution
 **Råd till användare och förvaltare:** Fortsätt normal GIS-användning och installera relevanta officiella säkerhetsuppdateringar utan att invänta egen CVE-reproduktion. Prioritera kartläggning av faktiska externa filimporter, HTTP-hämtningar och körande servrar efter exponering och konsekvens. GIS/IT kan kontrollera vilken bibliotekskopia processen faktiskt använder. [Versions- och patchstatus med källkontrolldatum](patchkedjan.md).
 
 **Kontrollfråga för driftansvarig:** Vilket QGIS-bygge behandlar vilken angriparpåverkbar datakälla med vilken Brotli-kopia? Om uppgiften saknas är just den vägbedömningen ofullständig, inte ett bevis för vare sig säkerhet eller exploaterbarhet.
+
+## Säkerhetsbesked från Qt, 3 december 2026
+
+Qt bekräftade 3 december 2026 att Qt Network från Qt 6.0 påverkas när det använder ett sårbart Brotli-bibliotek. Uppdatera biblioteket i distributionsmiljön till en rättad version (Qt rekommenderar 1.2.1 eller senare). Status före Qt 6.0 är okänd. Detta bekräftar inte att en viss QGIS-distribution använder den berörda nätverksvägen eller att WMS/WFS kan utlösa CVE:n. [Qt:s säkerhetsbesked](https://www.qt.io/blog/security-advisory-cve-2026-111497-qt).
